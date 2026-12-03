@@ -96,9 +96,10 @@ rest:
 template:
   - sensor:
       - unique_id: hass_next_release
+        device_class: timestamp
         state: >
           {% set start_time = state_attr('calendar.home_assistant_devs', 'start_time') %}
-          {{ (as_timestamp(start_time, default=0) + 60*60*20.5) | timestamp_local(default) }}
+          {{ (as_timestamp(start_time, default=0) + 60*60*20.5) | timestamp_local }}
         attributes:
           friendly_name: >
             {% set release = state_attr('calendar.home_assistant_devs','message') %}
@@ -110,7 +111,6 @@ template:
               {{ release }}
             {% endif %}
           icon: mdi:dev-to
-          device_class: timestamp
 
       - unique_id: hass_version
         state: >

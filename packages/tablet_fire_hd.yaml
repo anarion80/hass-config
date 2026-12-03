@@ -265,13 +265,13 @@ template:
           unit_of_measurement: "%"
 
       - unique_id: fullykiosk_last_app_start
+        device_class: timestamp
         state: >
           {{ as_timestamp(states('sensor.fire_tablet_last_app_start'),
           default=0) | timestamp_local(default=0) }}
         attributes:
           friendly_name: Ostatni restart
           icon: mdi:update
-          device_class: timestamp
 
 # sensor:
 #   - platform: template
