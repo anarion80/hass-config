@@ -200,7 +200,9 @@ command_line:
 
   - sensor:
       name: Supervisor updates
-      command: 'curl http://supervisor/supervisor/info -H "Authorization: Bearer $(printenv SUPERVISOR_TOKEN)" | jq ''{"newest_version":.data.version_latest,"current_version":.data.version,"addons":[.data.addons[] | select(.version != .installed)]}'''
+      # Supervisor's token over TCP is deprecated (HA 2026.12); Core itself talks to
+      # Supervisor over its unix socket, so use that instead of SUPERVISOR_TOKEN.
+      command: 'curl -s --unix-socket "$SUPERVISOR_SOCKET" http://localhost/supervisor/info | jq ''{"newest_version":.data.version_latest,"current_version":.data.version,"addons":[.data.addons[] | select(.version != .installed)]}'''
       value_template: "{{ value_json.addons | length }}"
       json_attributes:
         - newest_version
