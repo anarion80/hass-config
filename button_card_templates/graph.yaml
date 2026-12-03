@@ -40,7 +40,7 @@ graph:
           action: none
     icon: >
       [[[
-      if (entity.state != 'unavailable')
+      if (entity !== undefined && entity.state != 'unavailable')
       {
         var temp_color ="'#9da0a2";
         if (entity.state >= '-10' && entity.state < 0) {

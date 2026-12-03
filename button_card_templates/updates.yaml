@@ -101,8 +101,8 @@ updates_hass_icon_name:
     card:
       - opacity: >
           [[[
-            return entity && (entity.state === states[variables.latest].state ||
-              entity.state === states[variables.latest_beta].state)
+            return entity && (entity.state === states[variables.latest]?.state ||
+              entity.state === states[variables.latest_beta]?.state)
                 ? '0.3'
                 : '1';
           ]]]

@@ -49,7 +49,7 @@ browser_mod:
                       entity_id: script.sprinkler
                       variables:
                         minutes: >
-                          [[[ return states['input_number.watering_time'].state; ]]]
+                          [[[ return states['input_number.watering_time']?.state; ]]]
                   template: icon_name
 
             - type: custom:slider-entity-row

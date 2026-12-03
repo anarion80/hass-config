@@ -396,7 +396,8 @@ views:
                     variables:
                       circle_input: >
                         [[[
-                          return entity === undefined ?
+                          return entity === undefined ||
+                            states['sensor.komfovent_extract_temperature_c'] === undefined ?
                             null :
                             parseInt(states['sensor.komfovent_extract_temperature_c'].state);
                         ]]]
@@ -420,7 +421,8 @@ views:
                     variables:
                       circle_input: >
                         [[[
-                          return entity === undefined ?
+                          return entity === undefined ||
+                            states['sensor.airpurifier_pm2_5'] === undefined ?
                             null :
                             parseInt(states['sensor.airpurifier_pm2_5'].state);
                         ]]]
@@ -1459,7 +1461,8 @@ views:
                     variables:
                       circle_input: >
                         [[[
-                          return entity === undefined ?
+                          return entity === undefined ||
+                            states['sensor.u_s_air_quality_index'] === undefined ?
                             null :
                             parseInt(states['sensor.u_s_air_quality_index'].state);
                         ]]]

@@ -10,6 +10,7 @@ base_cover:
   show_label: true
   label: |
     [[[
+      if (entity === undefined) return;
       if (entity.attributes.current_position <= variables.close_position)
         return 'Zamknięte';
       return 'Otwarte';

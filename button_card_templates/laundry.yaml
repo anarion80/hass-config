@@ -6,6 +6,7 @@ laundry:
   show_state: true
   state_display: >
     [[[
+      if (entity === undefined) return;
       if (entity.state === 'idle') {
         return variables.translate_idle;
       }
@@ -16,6 +17,7 @@ laundry:
     action: javascript
     javascript: >
       [[[
+        if (entity === undefined) return;
         hass.callService('timer', 'cancel', {
             entity_id: entity.entity_id
         });
@@ -27,6 +29,7 @@ laundry:
     action: javascript
     javascript: >
       [[[
+        if (entity === undefined) return;
         hass.callService('timer', 'cancel', {
             entity_id: entity.entity_id
         });

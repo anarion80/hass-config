@@ -208,6 +208,7 @@ icon_pendants:
   custom_fields:
     icon: >
       [[[
+        if (entity === undefined) return;
         if (entity.state == 'on') {
           return `
             <svg viewBox="0 0 50 50">
@@ -396,7 +397,7 @@ icon_temperature:
   custom_fields:
     icon: >
       [[[
-      if (entity.state != 'unavailable')
+      if (entity !== undefined && entity.state != 'unavailable')
       {
         var temp_color ="'#9da0a2";
         if (entity.state >= '-10' && entity.state < 0) {
@@ -438,7 +439,7 @@ icon_alarm:
           ]]]
       - color: >
           [[[
-            if (entity.state != 'unavailable')
+            if (entity !== undefined && entity.state != 'unavailable')
             {
               let color = '#9da0a2';
               if (entity.state == 'disarmed' || entity.state == 'rozbrojony') {
@@ -464,7 +465,7 @@ icon_alarm:
 
       - background-color: >
           [[[
-            if (entity.state != 'unavailable')
+            if (entity !== undefined && entity.state != 'unavailable')
             {
               let backgroundcolor = 'rgba(115, 115, 115, 0.2)';
               if (entity.state == 'disarmed' || entity.state == 'rozbrojony') {
@@ -490,7 +491,7 @@ icon_alarm:
   custom_fields:
     icon: >
       [[[
-      if (entity.state != 'unavailable')
+      if (entity !== undefined && entity.state != 'unavailable')
       {
         let temp_color ="#9da0a2";
         let path = "M1,4.27L2.28,3L20.5,21.22L19.23,22.5L17,20.25C15.57,21.57 13.87,22.54 12,23C6.84,21.74 3,16.55 3,11V6.27L1,4.27M12,1L21,5V11C21,13.28 20.35,15.5 19.23,17.41L5.65,3.82L12,1Z"
@@ -566,7 +567,7 @@ icon_curtains_combined:
             [[[ return variables.state === 'closed' ? '#3181b7' : '#9da0a2'; ]]]
   custom_fields:
     icon: >
-      [[[ if (entity.state === 'open') return '<svg viewBox="0 0 50 50">
+      [[[ if (entity === undefined) return; if (entity.state === 'open') return '<svg viewBox="0 0 50 50">
       <path  d="M10 3v44.5M2 1.8v46.5M48 1.8v46.5M1 3h48m-6 44h6m-5.5-11.5v12.7M40 46h3.5m1-43v17.5M40 3v44.5M5.5 3v17.5m1 15l-.2 12.7M10 46H6.5m.5 1H1" stroke-width="2.5"/> </svg> ' ;
       else return '<svg viewBox="0 0 50 50"> <path d="M2 3v44M48 3v44M.8 2.5h48.4M38 47.5h11.2M34.5 35v12m.5-.5h3M43.5 2v18M25 3v44M7.5 2v18m9 15v12m-.5-.5h-3m0 1H.8M38.5 32v15m-26-15v15m3.5.5h19M19.5 8v18m12-18v18" stroke-width="2.5"/> </svg>'; ]]]
 
@@ -580,6 +581,7 @@ icon_cover:
   custom_fields:
     icon: |
       [[[
+        if (entity === undefined) return;
         const fill_color = (entity.attributes.current_position > variables.close_position) ? '#72757c' : '#00a86b';
         let common = `<svg viewBox="0 0 50 50">
             <g transform="matrix(0.00733309,0,0,-0.00934536,-0.00876259,42.68667)" fill="${fill_color}" stroke="none">
@@ -611,7 +613,7 @@ icon_aqi:
   custom_fields:
     icon: >
       [[[
-      if (entity.state != 'unavailable')
+      if (entity !== undefined && entity.state != 'unavailable')
       {
         if (entity.state === 'dobry') {
           var temp_color ="'#A8E05F";
@@ -638,7 +640,7 @@ icon_aqi:
       - color: 'rgba(0, 0, 0, 0.6)'
       - background-color: >
           [[[
-            if (entity.state != 'unavailable')
+            if (entity !== undefined && entity.state != 'unavailable')
               {
                 if (entity.state === 'dobry') {
                   return '#B0E867';

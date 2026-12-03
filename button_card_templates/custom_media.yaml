@@ -18,6 +18,7 @@ media_source:
   custom_fields:
     circle: >
       [[[
+          if (entity === undefined) return;
           if (entity.state === 'on') {
               let input = variables.circle;
               return `${input}`;

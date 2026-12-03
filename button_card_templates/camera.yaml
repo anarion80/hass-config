@@ -70,7 +70,9 @@ camera:
         - fill: '#9da0a2'
         - opacity: >
             [[[
-              let entity_picture = entity === undefined ? null : entity.attributes.entity_picture;
+              // a camera whose integration is down or has no entity at all
+              if (entity === undefined) return 1;
+              let entity_picture = entity.attributes.entity_picture;
               if (entity.state !== 'unavailable' && entity.state !== 'standby') {
                 return entity_picture == null ? 1 : 0;
               }
@@ -140,6 +142,7 @@ conditional_camera:
   custom_fields:
     blur: >
       [[[
+        if (entity === undefined) return;
         if (entity.attributes.entity_picture !== undefined) return '<div></div>';
       ]]]
     camera_image: >
@@ -179,7 +182,7 @@ conditional_camera:
         - background-repeat: no-repeat
         - background-image: >
             [[[
-              return entity.attributes.entity_picture === undefined ? 'none' : `url(${entity.attributes.entity_picture})`;
+              return entity === undefined || entity.attributes.entity_picture === undefined ? 'none' : `url(${entity.attributes.entity_picture})`;
             ]]]
       icon:
         - z-index: 3
