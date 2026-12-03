@@ -1,4 +1,6 @@
-binary_sensor:
+# MeteoAlarm is configured in the UI (Settings > Devices & services) since
+# HA 2026.12 deprecated its YAML platform, so no binary_sensor YAML is left here.
+# binary_sensor:
   # - platform: burze_dzis_net
   #   api_key: !secret burze_dzis_net.api_key
   #   name: Storm warning
@@ -20,11 +22,6 @@ binary_sensor:
   #     - 'storm_alarm'
   #     - 'rain_alarm'
   #     - 'storm_active'
-
-  - platform: meteoalarm
-    country: "Poland"
-    province: "malopolska"
-    language: "pl-PL"
 
 # sensor:
 #   - platform: template
